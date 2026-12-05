@@ -1,3 +1,5 @@
+from django.contrib.auth.models import AnonymousUser
+from django.dispatch.dispatcher import receiver
 from django.http import HttpResponseRedirect
 from django.contrib import messages as notification
 from django.contrib.auth import authenticate, login, logout
@@ -6,6 +8,9 @@ from django.shortcuts import render, redirect
 from django.views.decorators.csrf import csrf_exempt
 from django.core.exceptions import PermissionDenied
 import sqlite3
+
+from .models import User
+from .models import Message
 
 @csrf_exempt
 def login_view(request):
@@ -29,11 +34,79 @@ def login_view(request):
 
     return render(request, 'login.html')
 
-@login_required
 def logout_view(request):
     logout(request)
     return redirect('login')
 
+@csrf_exempt
+def registeration_view(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        try:
+            user = User.objects.create_user(
+                username=username,
+                password=password,
+                email="",
+            )
+
+            login(request, user)
+            return redirect('index')
+        except:
+            return render(request, 'registeration.html', {
+                'error': 'could not create the account'
+            })
+
+    return render(request, 'registeration.html')
+
+        
+
 @login_required
 def index_view(request):
     return render(request, 'index.html')
+
+@login_required
+def messages_view(request, username):
+    try:
+        print(username)
+        user = User.objects.get(username=username)
+        data = Message.objects.filter(receiver=user)
+        print(data)
+    except:
+        return redirect('index')
+
+    return render(request, 'messages.html', { "messages": data })
+
+@csrf_exempt
+@login_required
+def create_message_view(request):
+    if request.method == 'POST':
+        receiver = request.POST.get('receiver')
+        content = request.POST.get('content')
+
+        if receiver is None or receiver == '':
+            return render(request, 'create_message.html', {
+                'error': 'No receiver for the message',
+            })
+
+        if receiver == request.user.username:
+            return render(request, 'create_message.html', {
+                'error': 'You cannot send a message to yourself',
+            })
+
+        if content is None or content == '':
+            return render(request, 'create_message.html', {
+                'error': 'No content in the message',
+            })
+
+        try:
+            # origin = User.objects.get(username=request.user)
+            target = User.objects.get(username=receiver)
+            Message.objects.create(sender=request.user, receiver=target, content=content)
+        except:
+            return render(request, 'create_message.html', {
+                'error': 'Could not send message to ' + receiver,
+            })
+
+    return render(request, 'create_message.html')

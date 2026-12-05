@@ -11,6 +11,8 @@
     <button type="submit">Log in</button>
   </form>
 
+  <a href="{% url 'registration' %}">Register</a>
+
   {% if error %}
     <div class="alert alert-danger">
       {{ error }}

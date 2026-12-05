@@ -1,0 +1,16 @@
+{% extends "index.html" %}
+{% block subcontent %}
+  <form method="post" action="{% url 'create_message' %}">
+    {% csrf_token %} {{ form.as_p }}
+
+    <input type="text" name="receiver" class="form-control" placeholder="Enter username" required>
+    <input type="text" name="content" clsas="form-control" placeholder="Contents">
+    <button type="submit">Send</button>
+  </form>
+
+  {% if error %}
+    <div class="alert alert-danger">
+      {{ error }}
+    </div>
+  {% endif %}
+{% endblock %}

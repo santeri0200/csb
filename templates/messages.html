@@ -1,0 +1,8 @@
+{% extends "index.html" %}
+{% block subcontent %}
+  <ul>
+    {% for message in messages %}
+      <li>{{ message.sender }} -> {{ message.receiver }}: {{ message.content }}</li>
+    {% endfor%}
+  </ul>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Email - Registration{% endblock %}
+{% block content %}
+  <h1>Very secure email - registration</h1>
+
+  <form method="post" action="{% url 'registration' %}">
+    {% csrf_token %} {{ form.as_p }}
+
+    <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+    <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+    <button type="submit">Register</button>
+  </form>
+
+  <a href="{% url 'login' %}">Login</a>
+
+  {% if error %}
+    <div class="alert alert-danger">
+      {{ error }}
+    </div>
+  {% endif %}
+{%endblock%}
