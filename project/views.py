@@ -7,8 +7,6 @@ from django.views.decorators.csrf import csrf_exempt
 from django.core.exceptions import PermissionDenied
 import sqlite3
 
-from django.shortcuts import render
-
 @csrf_exempt
 def login_view(request):
     if request.method == 'POST':
