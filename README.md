@@ -6,6 +6,7 @@ The project setup should be similar to what other courses in HU.
 3. Install dependencies `python -m pip install -r requirements.txt`
   - The required packages are `django` and `requests`, but I froze the required package versions.
   - We could use poetry, but this is a mock project so `pip` is good enough.
-4. Run the server with `python manage.py runserver`
+4. On the first startup run `python manage.py migrate` to initiate the database.
+5. Run the server with `python manage.py runserver`
   - By default the port is 8000, which is the default for django dev server.
 

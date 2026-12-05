@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Email - {{ user.username }}{% endblock %}
+{% block content %}
+  {% if user.is_authenticated %}
+    <h1>Very secure email</h1>
+    <p>Hello, {{ user.username }}!</p>
+  {% endif %}
+{%endblock%}
