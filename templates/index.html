@@ -2,5 +2,5 @@
 {% block title %}Email - {{ user.username }}{% endblock %}
 {% block content %}
   <h1>Very secure email</h1>
-  <p>Hello, {{ user.username }}!</p>
+  <p>Hello, {{ user.username }}! <a href="{% url 'logout' %}">logout</a></p>
 {%endblock%}

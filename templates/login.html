@@ -2,4 +2,18 @@
 {% block title %}Email - Login{% endblock %}
 {% block content %}
   <h1>Very secure email - login</h1>
+
+  <form method="post" action="{% url 'login' %}">
+    {% csrf_token %} {{ form.as_p }}
+
+    <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+    <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+    <button type="submit">Log in</button>
+  </form>
+
+  {% if error %}
+    <div class="alert alert-danger">
+      Incorrect username or password!
+    </div>
+  {% endif %}
 {%endblock%}

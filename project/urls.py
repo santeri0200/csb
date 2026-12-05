@@ -16,11 +16,12 @@ Including another URLconf
 """
 from django.urls import path, re_path
 
-from .views import index, login
+from .views import index_view as index, login_view as login, logout_view as logout
 
 urlpatterns = [
     path('', index, name='index'),
     path('login', login, name='login'),
+    path('logout', logout, name='logout'),
 
     re_path(r'^.*$', index),
 ]
