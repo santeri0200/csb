@@ -63,6 +63,11 @@ def index_view(request):
 
 @login_required
 def messages_view(request, username):
+    # :: Quick fix for flaw #1
+    # 
+    # if username != request.user.username:
+    #     return redirect('index')
+
     try:
         print(username)
         user = User.objects.get(username=username)
@@ -70,6 +75,17 @@ def messages_view(request, username):
         print(data)
     except:
         return redirect('index')
+
+    # :: Even better would be to use the user directly as we already have access to it in the session,
+    #    instead of relying on user submitted usernames.
+    #    This way we would also only expose the url instead of the username in the history!
+    # 
+    # try:
+    #     data = Message.objects.filter(receiver=request.user)
+    # except:
+    #     return redirect('index')
+
+      
 
     return render(request, 'messages.html', { "messages": data })
 
