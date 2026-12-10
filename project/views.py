@@ -96,7 +96,6 @@ def create_message_view(request):
             })
 
         try:
-            # origin = User.objects.get(username=request.user)
             target = User.objects.get(username=receiver)
             Message.objects.create(sender=request.user, receiver=target, content=content)
         except:
