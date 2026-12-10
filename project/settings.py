@@ -103,6 +103,8 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 # This is our exploitable hash algorith.
+# :: This is the flaw #2
+#    Fix is just to use the default...
 PASSWORD_HASHERS = [
     'django.contrib.auth.hashers.MD5PasswordHasher',
 ]
