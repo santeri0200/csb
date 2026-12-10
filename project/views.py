@@ -69,10 +69,8 @@ def messages_view(request, username):
     #     return redirect('index')
 
     try:
-        print(username)
         user = User.objects.get(username=username)
         data = Message.objects.filter(receiver=user)
-        print(data)
     except:
         return redirect('index')
 
