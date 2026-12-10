@@ -1,5 +1,5 @@
 ## Running the project
-The project setup should be similar to what other courses in HU.
+The project setup should be similar to what other courses in HU and uses Python with Django as does the template.
 1. Setup a virtual environment `python -m venv .venv`
 2. Initiate your virtual environment `source .venv/bin/activate`
   - You should have cubbli or any other linux distro installed. I don't remember how this works on Windows or Mac.
