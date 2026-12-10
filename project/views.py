@@ -2,6 +2,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from django.views.decorators.csrf import csrf_exempt
+from django.db import connection 
 import sqlite3
 
 from .models import User
@@ -131,7 +132,17 @@ def create_message_view(request):
             #    origin = request.user
             origin = User.objects.get(username=sender)
             target = User.objects.get(username=receiver)
-            Message.objects.create(sender=origin, receiver=target, content=content)
+
+            # :: Fix for flaw #3 Correct way to utilise models in django would be to use the built-in ORM.
+            #    But writing inline SQL is so much fun :)
+            #
+            # Message.objects.create(sender=origin, receiver=target, content=content)
+            with connection.cursor() as cursor:
+                query = f"""
+                    INSERT INTO project_message (sender_id, receiver_id, content)
+                    VALUES ({origin.id}, {target.id}, '{content}')
+                """
+                cursor.execute(query)
         except:
             return render(request, 'create_message.html', {
                 'error': 'Could not send message to ' + receiver,
