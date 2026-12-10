@@ -83,8 +83,6 @@ def messages_view(request, username):
     # except:
     #     return redirect('index')
 
-      
-
     return render(request, 'messages.html', { "messages": data })
 
 @csrf_exempt
