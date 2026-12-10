@@ -4,6 +4,7 @@ from django.shortcuts import render, redirect
 from django.views.decorators.csrf import csrf_exempt
 from django.db import connection 
 import sqlite3
+import logging
 
 from .models import User
 from .models import Message
@@ -22,7 +23,13 @@ def login_view(request):
 
         if user is not None:
             login(request, user)
+            logging.info(f"{request.user.username} logged in!")
             return redirect('index')
+        # :: Flaw #5 Only the successful logins are recorded.
+        #    This leaves any malicious (and non-malicious) attempts out of the logs
+        # 
+        # else:
+        #     logging.info(f"{request.user.username} tried to login but failed!")
 
         return render(request, 'login.html', {
             'error': 'Invalid username or password'
@@ -40,6 +47,12 @@ def registeration_view(request):
         username = request.POST.get('username')
         password = request.POST.get('password')
 
+        # :: Flaw #5 non of the registration notices are logged!
+        #    Provided the attacker knows the password rules, they can figure out other usernames.
+        #    As of now this doesn't really do anything, but if we used emails,
+        #    then this would be an attack surface for phishing purposes.
+        #   
+        #    logging.info(f"Trying to register user witt username: {request.user.username}")
         try:
             user = User.objects.create_user(
                 username=username,
