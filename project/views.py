@@ -97,7 +97,7 @@ def create_message_view(request):
                 'error': 'No receiver for the message',
             })
 
-        if receiver == request.user.username:
+        if receiver == sender:
             return render(request, 'create_message.html', {
                 'error': 'You cannot send a message to yourself',
             })
