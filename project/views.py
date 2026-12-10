@@ -74,8 +74,8 @@ def messages_view(request, username):
     except:
         return redirect('index')
 
-    # :: Even better would be to use the user directly as we already have access to it in the session,
-    #    instead of relying on user submitted usernames.
+    # :: Even better fix for #1 would be to use the user directly
+    #    as we already have access to it in the session, instead of relying on user provided usernames.
     #    This way we would also only expose the url instead of the username in the history!
     # 
     # try:
