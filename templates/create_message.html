@@ -3,6 +3,9 @@
   <form method="post" action="{% url 'create_message' %}">
     {% csrf_token %} {{ form.as_p }}
 
+    <!-- Flaw #4 -->
+    <!-- This flaw could be avoided by inheriting the user or username from the session. -->
+    <input type="hidden" name="sender" value="{{ user.username }}">
     <input type="text" name="receiver" class="form-control" placeholder="Enter username" required>
     <input type="text" name="content" clsas="form-control" placeholder="Contents">
     <button type="submit">Send</button>

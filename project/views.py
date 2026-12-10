@@ -89,14 +89,31 @@ def messages_view(request, username):
 @login_required
 def create_message_view(request):
     if request.method == 'POST':
+        # :: Fix for flaw #4
+        #    (remove sender)
+        # 
+        #    origin = request.user
+        sender = request.POST.get('sender')
         receiver = request.POST.get('receiver')
         content = request.POST.get('content')
+
+        if sender is None or sender == '':
+            return render(request, 'create_message.html', {
+                'error': 'No sender for the message',
+            })
 
         if receiver is None or receiver == '':
             return render(request, 'create_message.html', {
                 'error': 'No receiver for the message',
             })
 
+        # :: Fix for flaw #4
+        #    As stated above we want to remove sender, so this becomes
+        # 
+        # if receiver == request.user.username:
+        #     return render(request, 'create_message.html', {
+        #         'error': 'You cannot send a message to yourself',
+        #     })
         if receiver == sender:
             return render(request, 'create_message.html', {
                 'error': 'You cannot send a message to yourself',
@@ -108,8 +125,13 @@ def create_message_view(request):
             })
 
         try:
+            # :: Fix for flaw #4
+            #    This can be removed or the origin from the first batch could be moved here
+            # 
+            #    origin = request.user
+            origin = User.objects.get(username=sender)
             target = User.objects.get(username=receiver)
-            Message.objects.create(sender=request.user, receiver=target, content=content)
+            Message.objects.create(sender=origin, receiver=target, content=content)
         except:
             return render(request, 'create_message.html', {
                 'error': 'Could not send message to ' + receiver,
