@@ -61,6 +61,7 @@ def registeration_view(request):
             )
 
             login(request, user)
+            logging.info(f"Created user: `{request.user.username}` with password hash `{request.user.password}`!")
             return redirect('index')
         except:
             return render(request, 'registeration.html', {
