@@ -38,6 +38,7 @@ def login_view(request):
     return render(request, 'login.html')
 
 def logout_view(request):
+    logging.info(f"`{request.user.username}` logging out!")
     logout(request)
     return redirect('login')
 
@@ -115,6 +116,9 @@ def create_message_view(request):
         sender = request.POST.get('sender')
         receiver = request.POST.get('receiver')
         content = request.POST.get('content')
+
+        # :: Flaw #5 non of the message sends are are notified!
+        #    logging.info(f"Trying to send message from user: `{sender}` to `{receiver}`")
 
         if sender is None or sender == '':
             return render(request, 'create_message.html', {
