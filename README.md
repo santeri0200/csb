@@ -3,6 +3,8 @@
 ## Used vulnerabilities
 The vulnerabilities used in this project are the recommended OWASP 2021; (1) Broken Access Control, (2) Cryptographic Failures, (3) Injection, (4) Identification and Authentication Failures, (5) Security Logging and Monitoring Failures.
 
+[`screenshots`](./screenshots/)
+
 These have been implemented as following;
 1. Broken Access Control
   - The client is allowed to define the receiver of messages in the message view. The user is only validated as having to exist in the database.
