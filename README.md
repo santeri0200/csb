@@ -27,8 +27,8 @@ The difference between 1st and 4th vulnerabilities is that the 1st provides ACCE
 ## Running the project
 The project setup should be similar to what other courses in HU and uses Python with Django as does the template.
 1. Setup a virtual environment `python -m venv .venv`
-2. Initiate your virtual environment `source .venv/bin/activate`
-  - You should have cubbli or any other linux distro installed. I don't remember how this works on Windows or Mac.
+2. Initiate your virtual environment (linux) `source .venv/bin/activate`, (windows) `.venv\Scripts\activate`
+  - This project pretty much follows the default templete so gl. Also you should probably have cubbli or any other linux distro installed.
 3. Install dependencies `python -m pip install -r requirements.txt`
   - The required packages are `django` and `requests`, but I froze the required package versions.
   - We could use poetry, but this is a mock project so `pip` is good enough.
