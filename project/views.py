@@ -29,7 +29,7 @@ def login_view(request):
         #    This leaves any malicious (and non-malicious) attempts out of the logs
         # 
         # else:
-        #     logging.info(f"{request.user.username} tried to login but failed!")
+        #     logging.info(f"`{username}` tried to login but failed!")
 
         return render(request, 'login.html', {
             'error': 'Invalid username or password'
