@@ -61,6 +61,9 @@ def registeration_view(request):
             )
 
             login(request, user)
+            # :: Flaw #4 this is just for logging. Although stronger algorithms are safer, we should probably never log passwords...
+            #    So just remove the password(hash) from the logger.
+            # 
             logging.info(f"Created user: `{request.user.username}` with password hash `{request.user.password}`!")
             return redirect('index')
         except:
